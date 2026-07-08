@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Grimsby Dental offers comprehensive family dentistry, cosmetic care, emergency services, and more. Book your appointment with our trusted Grimsby dentists today." />
+<meta name="keywords" content="dentist grimsby, grimsby dental, grimsby dentists, lake dental, grimsby dentist" />
+<meta name="theme-color" content="#0B3B3C" />
+<title>Grimsby Dental — Modern Family Dentistry in Grimsby, Ontario</title>
+
+<!-- Preconnect for performance -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://image.qwenlm.ai" crossorigin />
+<link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+
+<!-- Fontsource fonts (non-blocking) -->
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-400-normal.woff2" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.woff2" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/fontsource/fonts/instrument-serif@latest/latin-400-normal.woff2" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-400-normal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/instrument-serif@latest/latin-400-normal.css" />
+
+<!-- Preload LCP hero image -->
+<link rel="preload" as="image" href="https://image.qwenlm.ai/public_source/c644e328-dd55-4e69-b44c-647cbc4637b6/128288b1b-1232-4703-8920-54d033ed61b3.png" type="image/png" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --mint: #23F7BA;
+    --mint-soft: #B8F5E0;
+    --teal: #0B3B3C;
+    --teal-soft: #1A5657;
+    --cream: #F7FBF9;
+    --peach: #FFE8D6;
+    --ink: #0B3B3C;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "ss02";
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+
+  /* Explicit image sizing prevents CLS */
+  img { max-width: 100%; height: auto; display: block; }
+  .img-cover { object-fit: cover; }
+
+  /* Prevent layout shift on dynamic content */
+  .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--teal); color: var(--mint); }
+  .faq-icon { transition: all .3s ease; }
+
+  /* Reveal animation - uses transform only (no layout shift) */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; will-change: opacity, transform; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Marquee */
+  .marquee-track { animation: marquee 35s linear infinite; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Blob shape */
+  .blob {
+    border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+    animation: blob 12s ease-in-out infinite;
+  }
+  @keyframes blob {
+    0%, 100% { border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%; }
+    50% { border-radius: 58% 42% 37% 63% / 55% 58% 42% 45%; }
+  }
+
+  /* Button */
+  .btn-mint {
+    background: var(--mint);
+    color: var(--teal);
+    transition: all .3s ease;
+  }
+  .btn-mint:hover {
+    background: var(--teal);
+    color: var(--mint);
+  }
+  .btn-outline {
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    transition: all .3s ease;
+  }
+  .btn-outline:hover {
+    background: var(--teal);
+    color: var(--mint);
+  }
+
+  /* Service card */
+  .service-card {
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+    background: var(--cream);
+    border: 1px solid rgba(11,59,60,0.1);
+  }
+  .service-card:hover {
+    background: var(--teal);
+    color: var(--cream);
+    transform: translateY(-4px);
+  }
+  .service-card:hover .svc-icon {
+    background: var(--mint);
+    color: var(--teal);
+  }
+  .service-card:hover .svc-arrow {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+  .svc-icon { transition: all .4s ease; background: var(--mint); color: var(--teal); }
+  .svc-arrow { transition: all .3s ease; opacity: 0.5; }
+
+  /* Nav link */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 2px;
+    background: var(--mint);
+    transition: width .3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Aspect ratio containers prevent CLS */
+  .aspect-4-5 { aspect-ratio: 4/5; }
+  .aspect-16-10 { aspect-ratio: 16/10; }
+  .aspect-1-1 { aspect-ratio: 1/1; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--mint); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="bg-[#0B3B3C] text-[#F7FBF9] text-xs py-2.5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#23F7BA] animate-pulse"></span>
+        <span class="opacity-90">Now accepting new patients</span>
+      </span>
+      <span class="hidden sm:inline opacity-30">·</span>
+      <span class="hidden sm:inline opacity-70">Evening & Saturday appointments</span>
+    </div>
+    <a href="tel:9053095757" class="font-bold hover:text-[#23F7BA] transition">(905) 309-5757</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-[#F7FBF9]/95 backdrop-blur-md border-b border-[#0B3B3C]/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Grimsby Dental home">
+      <div class="w-11 h-11 bg-[#23F7BA] flex items-center justify-center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B3B3C" stroke-width="2.2"><path d="M12 2c-3 0-6 2-6 6 0 2.5 1 4 2 6s1.5 4 1.5 6c0 1 1 2 2.5 2s2.5-1 2.5-2c0-2 .5-4 1.5-6s2-3.5 2-6c0-4-3-6-6-6z"/></svg>
+      </div>
+      <div class="leading-tight">
+        <div class="serif text-2xl text-[#0B3B3C]">Grimsby Dental</div>
+        <div class="text-[10px] tracking-[0.25em] uppercase text-[#0B3B3C]/60 font-bold">Family Dentistry</div>
+      </div>
+    </a>
+    <nav class="hidden lg:flex items-center gap-10 text-sm font-bold text-[#0B3B3C]">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#team" class="nav-link">Team</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="tel:9053095757" class="hidden sm:inline-flex items-center gap-2 bg-[#0B3B3C] text-[#23F7BA] px-6 py-3 font-bold hover:bg-[#23F7BA] hover:text-[#0B3B3C] transition">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+    <button id="menuBtn" class="lg:hidden text-[#0B3B3C]" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-[#0B3B3C]/10 bg-[#F7FBF9]">
+    <nav class="flex flex-col px-6 py-5 gap-4 font-bold">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:9053095757" class="bg-[#0B3B3C] text-[#23F7BA] px-5 py-3 text-center">Call (905) 309-5757</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-[#F7FBF9] pt-12 pb-20 lg:pt-20 lg:pb-28">
+  <!-- Decorative blobs -->
+  <div class="absolute top-10 -right-20 w-80 h-80 bg-[#23F7BA]/30 blob blur-2xl"></div>
+  <div class="absolute bottom-0 -left-20 w-72 h-72 bg-[#FFE8D6]/60 blob blur-2xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 reveal">
+        <div class="inline-flex items-center gap-2 bg-[#23F7BA] text-[#0B3B3C] px-4 py-2 text-xs font-bold tracking-wider uppercase mb-8">
+          <span class="w-2 h-2 rounded-full bg-[#0B3B3C]"></span>
+          Est. 2008 · Grimsby, Ontario
+        </div>
+        <h1 class="serif text-[#0B3B3C] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] mb-8">
+          A brighter smile,<br/>
+          <span class="italic text-[#0B3B3C]/80">a healthier</span><br/>
+          <span class="inline-flex items-center gap-4">
+            <span class="bg-[#23F7BA] px-4 py-1 -rotate-2">you.</span>
+          </span>
+        </h1>
+        <p class="text-lg lg:text-xl text-[#0B3B3C]/75 leading-relaxed max-w-xl mb-10">
+          Grimsby Dental is a full-service family practice delivering honest, modern dentistry with a personal touch. From first visits to full restorations, our Grimsby dentists treat every patient like family.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contact" class="btn-mint inline-flex items-center justify-center gap-2 px-8 py-4 font-bold text-base">
+            Book Appointment
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="tel:9053095757" class="btn-outline inline-flex items-center justify-center gap-2 px-8 py-4 font-bold text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (905) 309-5757
+          </a>
+        </div>
+        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-bold text-[#0B3B3C]/70">
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3B3C" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Direct Insurance Billing
+          </div>
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3B3C" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Same-Day Emergencies
+          </div>
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3B3C" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Family-Friendly
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative reveal">
+        <div class="relative">
+          <!-- Decorative ring -->
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#23F7BA]"></div>
+          <div class="absolute -bottom-6 -left-6 w-16 h-16 rounded-full bg-[#FFE8D6]"></div>
+          <div class="relative aspect-4-5 overflow-hidden rounded-[2rem] bg-[#23F7BA]/20">
+            <img
+              src="https://image.qwenlm.ai/public_source/c644e328-dd55-4e69-b44c-647cbc4637b6/128288b1b-1232-4703-8920-54d033ed61b3.png"
+              alt="Modern Grimsby Dental treatment room with bright natural light and mint accents"
+              width="600"
+              height="750"
+              class="w-full h-full img-cover"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async" />
+          </div>
+          <!-- Rating badge -->
+          <div class="absolute -bottom-4 -right-4 bg-[#0B3B3C] text-[#F7FBF9] p-5 rounded-2xl shadow-xl max-w-[200px]">
+            <div class="serif text-4xl text-[#23F7BA]">4.9★</div>
+            <div class="text-xs font-bold tracking-wider uppercase mt-1 opacity-80">Google · 300+ Reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="bg-[#23F7BA] py-5 overflow-hidden">
+  <div class="flex whitespace-nowrap marquee-track">
+    <div class="flex items-center gap-12 px-6 font-bold text-lg tracking-wider uppercase text-[#0B3B3C]">
+      <span>General Dentistry</span><span>✦</span>
+      <span>Cosmetic Dentistry</span><span>✦</span>
+      <span>Bridges & Dentures</span><span>✦</span>
+      <span>Root Canal Therapy</span><span>✦</span>
+      <span>Emergency Dentistry</span><span>✦</span>
+      <span>Night Guards</span><span>✦</span>
+    </div>
+    <div class="flex items-center gap-12 px-6 font-bold text-lg tracking-wider uppercase text-[#0B3B3C]">
+      <span>General Dentistry</span><span>✦</span>
+      <span>Cosmetic Dentistry</span><span>✦</span>
+      <span>Bridges & Dentures</span><span>✦</span>
+      <span>Root Canal Therapy</span><span>✦</span>
+      <span>Emergency Dentistry</span><span>✦</span>
+      <span>Night Guards</span><span>✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 lg:py-32 relative">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="relative">
+        <div class="absolute -top-4 -left-4 w-full h-full bg-[#23F7BA] rounded-[2rem]"></div>
+        <div class="relative aspect-4-5 overflow-hidden rounded-[2rem]">
+          <img
+            src="https://image.qwenlm.ai/public_source/c644e328-dd55-4e69-b44c-647cbc4637b6/1b21590ed-ef8d-452c-99a5-37e6b18efab0.png"
+            alt="Dr. Sarah Park, lead dentist at Grimsby Dental, consulting with a patient"
+            width="500"
+            height="625"
+            class="w-full h-full img-cover"
+            loading="lazy"
+            decoding="async" />
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 reveal">
+      <span class="inline-block bg-[#23F7BA]/30 text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">About Our Practice</span>
+      <h2 class="serif text-5xl lg:text-6xl text-[#0B3B3C] leading-[1.05] mb-8">
+        Real dentistry.<br/>Real relationships.
+      </h2>
+      <p class="text-lg leading-relaxed text-[#0B3B3C]/80 mb-5">
+        For more than fifteen years, Grimsby Dental has been the trusted home for families across the Niagara region. We started with a simple idea: dental care should feel human. That means taking the time to listen, explaining every option in plain language, and never recommending a treatment you do not need.
+      </p>
+      <p class="text-lg leading-relaxed text-[#0B3B3C]/80 mb-5">
+        Our clinic combines the warmth of a neighbourhood practice with the technology of a modern specialist office. Digital x-rays, intraoral cameras, and same-day CEREC crowns mean faster, more precise care — without the cold, clinical feel you might expect. Whether you are bringing your child for their first check-up or considering a full smile makeover, you will find a team that genuinely cares about the outcome.
+      </p>
+      <p class="text-lg leading-relaxed text-[#0B3B3C]/80">
+        We are proud to be recognized as a leading <a href="https://grimsbylakedental.ca/" class="bg-[#23F7BA] px-1 font-bold hover:bg-[#0B3B3C] hover:text-[#23F7BA] transition">dentist grimsby</a> practice, serving patients from Grimsby, St. Catharines, Hamilton, and surrounding communities. Our clinicians are members of the Ontario Dental Association and maintain active continuing education in restorative, cosmetic, and paediatric dentistry.
+      </p>
+      <div class="mt-10 grid sm:grid-cols-2 gap-6">
+        <div class="flex gap-4">
+          <div class="w-14 h-14 bg-[#23F7BA] flex items-center justify-center flex-shrink-0 font-bold serif text-2xl text-[#0B3B3C]">01</div>
+          <div>
+            <h3 class="font-bold text-[#0B3B3C] text-lg">RCDSO Licensed</h3>
+            <p class="text-sm text-[#0B3B3C]/70 mt-1">Fully regulated Ontario dental practice with transparent standards.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-14 h-14 bg-[#23F7BA] flex items-center justify-center flex-shrink-0 font-bold serif text-2xl text-[#0B3B3C]">02</div>
+          <div>
+            <h3 class="font-bold text-[#0B3B3C] text-lg">Family-Owned</h3>
+            <p class="text-sm text-[#0B3B3C]/70 mt-1">Locally operated with deep roots in the Grimsby community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 lg:py-32 bg-[#0B3B3C] text-[#F7FBF9] relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[#23F7BA]/10 blob blur-3xl"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="max-w-3xl mb-16 reveal">
+      <span class="inline-block bg-[#23F7BA] text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">What We Do</span>
+      <h2 class="serif text-5xl lg:text-6xl leading-[1.05] mb-6">
+        Six core services.<br/>One trusted team.
+      </h2>
+      <p class="text-lg text-[#F7FBF9]/75 leading-relaxed">
+        As a full-service Grimsby dental clinic, we handle everything from routine hygiene to complex restorations — so you never need to be referred elsewhere for everyday care.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">General Dentistry</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Comprehensive exams, digital x-rays, professional cleanings, fillings, and preventive care for patients of every age.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">Cosmetic Dentistry</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Porcelain veneers, professional whitening, and smile makeovers designed to enhance your natural features with subtle precision.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v8M17 8v8"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">Bridges & Dentures</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Custom-crafted tooth replacements that restore function, comfort, and confidence after tooth loss. Natural-looking results guaranteed.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">Root Canal Therapy</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Gentle, modern endodontic care that saves infected teeth and eliminates pain. Most procedures completed in a single visit.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">Emergency Dentistry</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Same-day appointments for severe toothache, broken teeth, lost crowns, and infections. We prioritize urgent cases with speed and care.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+
+      <article class="service-card p-8 rounded-2xl">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 rounded-xl">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </div>
+        <h3 class="serif text-3xl mb-3">Night Guards</h3>
+        <p class="opacity-75 leading-relaxed mb-4">Custom-fitted guards to protect against teeth grinding, jaw pain, and TMJ discomfort. Sleep better and preserve your smile.</p>
+        <div class="svc-arrow font-bold text-sm flex items-center gap-2 text-[#23F7BA]">LEARN MORE →</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="py-24 lg:py-32 bg-[#F7FBF9]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-16 reveal">
+      <span class="inline-block bg-[#23F7BA]/30 text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">Our Process</span>
+      <h2 class="serif text-5xl lg:text-6xl text-[#0B3B3C] leading-[1.05]">
+        Your visit, step by step.
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="reveal p-6 bg-[#23F7BA]/20 rounded-2xl">
+        <div class="serif text-7xl text-[#0B3B3C] mb-4">01</div>
+        <h3 class="font-bold text-[#0B3B3C] text-xl mb-2">Book</h3>
+        <p class="text-[#0B3B3C]/70 text-sm leading-relaxed">Call us or request online. We will find a time that fits your schedule, including evenings and Saturdays.</p>
+      </div>
+      <div class="reveal p-6 bg-[#23F7BA]/20 rounded-2xl">
+        <div class="serif text-7xl text-[#0B3B3C] mb-4">02</div>
+        <h3 class="font-bold text-[#0B3B3C] text-xl mb-2">Consult</h3>
+        <p class="text-[#0B3B3C]/70 text-sm leading-relaxed">We listen to your concerns, take digital records, and discuss options — no pressure, no jargon.</p>
+      </div>
+      <div class="reveal p-6 bg-[#23F7BA]/20 rounded-2xl">
+        <div class="serif text-7xl text-[#0B3B3C] mb-4">03</div>
+        <h3 class="font-bold text-[#0B3B3C] text-xl mb-2">Treat</h3>
+        <p class="text-[#0B3B3C]/70 text-sm leading-relaxed">Care is delivered with modern technology and a gentle touch. Most procedures are completed in one visit.</p>
+      </div>
+      <div class="reveal p-6 bg-[#23F7BA]/20 rounded-2xl">
+        <div class="serif text-7xl text-[#0B3B3C] mb-4">04</div>
+        <h3 class="font-bold text-[#0B3B3C] text-xl mb-2">Follow Up</h3>
+        <p class="text-[#0B3B3C]/70 text-sm leading-relaxed">We check in after your visit and schedule your next recall. Your long-term health is our priority.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="py-24 lg:py-32 bg-[#FFE8D6]/40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <span class="inline-block bg-[#23F7BA] text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">Meet The Team</span>
+      <h2 class="serif text-5xl lg:text-6xl text-[#0B3B3C] leading-[1.05] mb-8">
+        Experts who actually care.
+      </h2>
+      <p class="text-lg text-[#0B3B3C]/75 leading-relaxed mb-6">
+        Our Grimsby dentists bring decades of combined experience across general, cosmetic, and restorative dentistry. Every clinician on our team is committed to ongoing education and patient-centred care.
+      </p>
+      <p class="text-lg text-[#0B3B3C]/75 leading-relaxed">
+        We believe the best dental outcomes come from trust. That is why we take the time to build real relationships with every patient — learning their history, understanding their goals, and treating them the way we would want our own family treated.
+      </p>
+      <div class="mt-10 space-y-4">
+        <div class="flex items-center gap-4 bg-[#F7FBF9] p-4 rounded-2xl">
+          <div class="w-14 h-14 bg-[#23F7BA] flex items-center justify-center font-bold serif text-xl text-[#0B3B3C]">SP</div>
+          <div>
+            <div class="font-bold text-[#0B3B3C] text-lg">Dr. Sarah Park, DDS</div>
+            <div class="text-sm text-[#0B3B3C]/70 font-bold">Lead Dentist · Founder</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 bg-[#F7FBF9] p-4 rounded-2xl">
+          <div class="w-14 h-14 bg-[#23F7BA] flex items-center justify-center font-bold serif text-xl text-[#0B3B3C]">JT</div>
+          <div>
+            <div class="font-bold text-[#0B3B3C] text-lg">Dr. James Thompson, DMD</div>
+            <div class="text-sm text-[#0B3B3C]/70 font-bold">Associate Dentist · Cosmetic Specialist</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 bg-[#F7FBF9] p-4 rounded-2xl">
+          <div class="w-14 h-14 bg-[#23F7BA] flex items-center justify-center font-bold serif text-xl text-[#0B3B3C]">+</div>
+          <div>
+            <div class="font-bold text-[#0B3B3C] text-lg">Our Hygiene & Support Team</div>
+            <div class="text-sm text-[#0B3B3C]/70 font-bold">Registered Dental Hygienists & Assistants</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure class="reveal">
+      <div class="relative">
+        <div class="absolute -bottom-6 -right-6 w-full h-full bg-[#23F7BA] rounded-[2rem]"></div>
+        <div class="relative aspect-16-10 overflow-hidden rounded-[2rem]">
+          <img
+            src="https://image.qwenlm.ai/public_source/c644e328-dd55-4e69-b44c-647cbc4637b6/1994f58f6-3a4a-4138-86b0-ba3de6e48684.png"
+            alt="Modern dental technology and instruments at Grimsby Dental clinic"
+            width="800"
+            height="500"
+            class="w-full h-full img-cover"
+            loading="lazy"
+            decoding="async" />
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="py-24 lg:py-32 bg-[#23F7BA] relative overflow-hidden">
+  <div class="absolute top-10 right-10 w-64 h-64 bg-[#0B3B3C]/10 blob blur-2xl"></div>
+  <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center relative reveal">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="#0B3B3C" class="mx-auto mb-8 opacity-30"><path d="M10 11H6a1 1 0 01-1-1V7a4 4 0 014-4v3a1 1 0 001 1v3a1 1 0 01-1 1zm9 0h-4a1 1 0 01-1-1V7a4 4 0 014-4v3a1 1 0 001 1v3a1 1 0 01-1 1z"/></svg>
+    <blockquote class="serif text-4xl lg:text-5xl text-[#0B3B3C] leading-snug mb-10">
+      "I used to dread going to the dentist. The team at Grimsby Dental changed that completely. They are patient, honest, and genuinely skilled. My whole family comes here now."
+    </blockquote>
+    <div class="flex items-center justify-center gap-4">
+      <div class="w-14 h-14 rounded-full bg-[#0B3B3C] text-[#23F7BA] flex items-center justify-center font-bold serif text-xl">MR</div>
+      <div class="text-left">
+        <div class="font-bold text-[#0B3B3C] text-lg">Maria R.</div>
+        <div class="text-[#0B3B3C]/70 text-sm font-bold">Patient since 2017 · Grimsby, ON</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 lg:py-32 bg-[#F7FBF9]">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="inline-block bg-[#23F7BA]/30 text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">Questions & Answers</span>
+      <h2 class="serif text-5xl lg:text-6xl text-[#0B3B3C] leading-[1.05]">Common questions</h2>
+    </div>
+    <div class="space-y-4">
+      <details class="faq-item bg-[#F7FBF9] border-2 border-[#0B3B3C]/15 p-6 cursor-pointer rounded-2xl reveal">
+        <summary class="flex items-center justify-between list-none">
+          <h3 class="serif text-2xl text-[#0B3B3C] pr-4">Are you accepting new patients?</h3>
+          <span class="faq-icon w-10 h-10 bg-[#23F7BA] text-[#0B3B3C] flex items-center justify-center text-2xl font-light flex-shrink-0 rounded-full">+</span>
+        </summary>
+        <p class="mt-5 text-[#0B3B3C]/75 leading-relaxed">Yes — we are welcoming new patients of all ages. You can book your first appointment by calling (905) 309-5757 or using our online request form.</p>
+      </details>
+      <details class="faq-item bg-[#F7FBF9] border-2 border-[#0B3B3C]/15 p-6 cursor-pointer rounded-2xl reveal">
+        <summary class="flex items-center justify-between list-none">
+          <h3 class="serif text-2xl text-[#0B3B3C] pr-4">Do you offer direct insurance billing?</h3>
+          <span class="faq-icon w-10 h-10 bg-[#23F7BA] text-[#0B3B3C] flex items-center justify-center text-2xl font-light flex-shrink-0 rounded-full">+</span>
+        </summary>
+        <p class="mt-5 text-[#0B3B3C]/75 leading-relaxed">We accept most major Canadian dental insurance providers and offer direct billing wherever possible. Our team will verify your coverage before any treatment begins.</p>
+      </details>
+      <details class="faq-item bg-[#F7FBF9] border-2 border-[#0B3B3C]/15 p-6 cursor-pointer rounded-2xl reveal">
+        <summary class="flex items-center justify-between list-none">
+          <h3 class="serif text-2xl text-[#0B3B3C] pr-4">How often should I visit the dentist?</h3>
+          <span class="faq-icon w-10 h-10 bg-[#23F7BA] text-[#0B3B3C] flex items-center justify-center text-2xl font-light flex-shrink-0 rounded-full">+</span>
+        </summary>
+        <p class="mt-5 text-[#0B3B3C]/75 leading-relaxed">For most adults and children, we recommend a professional cleaning and exam every six months. Patients with specific conditions may benefit from more frequent visits.</p>
+      </details>
+      <details class="faq-item bg-[#F7FBF9] border-2 border-[#0B3B3C]/15 p-6 cursor-pointer rounded-2xl reveal">
+        <summary class="flex items-center justify-between list-none">
+          <h3 class="serif text-2xl text-[#0B3B3C] pr-4">Do you treat dental emergencies?</h3>
+          <span class="faq-icon w-10 h-10 bg-[#23F7BA] text-[#0B3B3C] flex items-center justify-center text-2xl font-light flex-shrink-0 rounded-full">+</span>
+        </summary>
+        <p class="mt-5 text-[#0B3B3C]/75 leading-relaxed">Absolutely. We reserve same-day slots for urgent cases including severe pain, trauma, swelling, and lost restorations. Call us immediately at (905) 309-5757.</p>
+      </details>
+      <details class="faq-item bg-[#F7FBF9] border-2 border-[#0B3B3C]/15 p-6 cursor-pointer rounded-2xl reveal">
+        <summary class="flex items-center justify-between list-none">
+          <h3 class="serif text-2xl text-[#0B3B3C] pr-4">Do you see children?</h3>
+          <span class="faq-icon w-10 h-10 bg-[#23F7BA] text-[#0B3B3C] flex items-center justify-center text-2xl font-light flex-shrink-0 rounded-full">+</span>
+        </summary>
+        <p class="mt-5 text-[#0B3B3C]/75 leading-relaxed">Yes — we are a family practice and welcome children from their first tooth onward. Our team is trained to make paediatric visits calm, positive, and educational.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact" class="py-24 lg:py-32 bg-[#0B3B3C] text-[#F7FBF9] relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-96 h-96 bg-[#23F7BA]/20 blob blur-3xl"></div>
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 relative">
+    <div class="grid lg:grid-cols-2 gap-12 items-center reveal">
+      <div>
+        <span class="inline-block bg-[#23F7BA] text-[#0B3B3C] px-4 py-1.5 text-xs font-bold tracking-[0.25em] uppercase mb-6">Book Your Visit</span>
+        <h2 class="serif text-5xl lg:text-6xl leading-[1.05] mb-8">
+          Ready for a<br/>healthier smile?
+        </h2>
+        <p class="text-lg text-[#F7FBF9]/80 leading-relaxed mb-10">
+          Our friendly front-desk team is here to help you find a time that works. Whether it is a routine cleaning or a full consultation, we look forward to meeting you.
+        </p>
+        <a href="tel:9053095757" class="btn-mint inline-flex items-center gap-3 px-8 py-4 font-bold text-base">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (905) 309-5757
+        </a>
+      </div>
+      <address class="not-italic space-y-6 text-[#F7FBF9]/90">
+        <div class="flex gap-4 border-b border-[#F7FBF9]/20 pb-6">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23F7BA" stroke-width="2" class="flex-shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="font-bold text-lg">Visit Us</div>
+            <div class="opacity-70">123 Main Street West<br/>Grimsby, Ontario L3M 1A1</div>
+          </div>
+        </div>
+        <div class="flex gap-4 border-b border-[#F7FBF9]/20 pb-6">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23F7BA" stroke-width="2" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div>
+            <div class="font-bold text-lg">Hours</div>
+            <div class="opacity-70">Mon–Thu: 8am – 7pm<br/>Fri: 8am – 5pm · Sat: By appointment</div>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23F7BA" stroke-width="2" class="flex-shrink-0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+          <div>
+            <div class="font-bold text-lg">Email</div>
+            <div class="opacity-70">hello@grimsbydental.ca</div>
+          </div>
+        </div>
+      </address>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#0B3B3C] text-[#F7FBF9] pt-20 pb-10 border-t border-[#23F7BA]/20">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid md:grid-cols-4 gap-10 pb-14 border-b border-[#F7FBF9]/10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 bg-[#23F7BA] flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B3B3C" stroke-width="2.2"><path d="M12 2c-3 0-6 2-6 6 0 2.5 1 4 2 6s1.5 4 1.5 6c0 1 1 2 2.5 2s2.5-1 2.5-2c0-2 .5-4 1.5-6s2-3.5 2-6c0-4-3-6-6-6z"/></svg>
+          </div>
+          <div>
+            <div class="serif text-2xl">Grimsby Dental</div>
+            <div class="text-[10px] tracking-[0.25em] uppercase text-[#23F7BA] font-bold">Family Dentistry</div>
+          </div>
+        </div>
+        <p class="opacity-70 max-w-md leading-relaxed mb-6">
+          Trusted family dentistry in Grimsby since 2008. We combine advanced technology with a warm, transparent approach to help every patient achieve their healthiest smile.
+        </p>
+        <a href="tel:9053095757" class="inline-flex items-center gap-2 text-[#23F7BA] font-bold hover:text-[#F7FBF9] transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (905) 309-5757
+        </a>
+      </div>
+      <div>
+        <h4 class="font-bold mb-5 text-[#23F7BA]">Services</h4>
+        <ul class="space-y-3 text-sm opacity-70">
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">General Dentistry</a></li>
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">Cosmetic Dentistry</a></li>
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">Bridges & Dentures</a></li>
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">Root Canal Therapy</a></li>
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">Emergency Dentistry</a></li>
+          <li><a href="#services" class="hover:text-[#23F7BA] transition">Night Guards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-5 text-[#23F7BA]">Clinic</h4>
+        <ul class="space-y-3 text-sm opacity-70">
+          <li><a href="#about" class="hover:text-[#23F7BA] transition">About Us</a></li>
+          <li><a href="#team" class="hover:text-[#23F7BA] transition">Our Team</a></li>
+          <li><a href="#faq" class="hover:text-[#23F7BA] transition">FAQ</a></li>
+          <li><a href="#contact" class="hover:text-[#23F7BA] transition">Contact</a></li>
+          <li><a href="tel:9053095757" class="hover:text-[#23F7BA] transition">Call Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm opacity-50">
+      <p>© 2026 Grimsby Dental. All rights reserved. · RCDSO Licensed Practice.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-[#23F7BA] transition">Privacy</a>
+        <a href="#" class="hover:text-[#23F7BA] transition">Terms</a>
+        <a href="#" class="hover:text-[#23F7BA] transition">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Reveal on scroll with IntersectionObserver (passive, no layout shift)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
+
